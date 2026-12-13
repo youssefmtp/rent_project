@@ -2,7 +2,7 @@ package com.bfb.rental.infrastructures.bdd.contrats.entities;
 
 import com.bfb.rental.business.contrats.model.ContractStatus;
 import com.bfb.rental.infrastructures.bdd.clients.entities.ClientEntity;
-import com.bfb.rental.infrastructures.bdd.vehicules.entities.VehiculeEntity;
+import com.bfb.rental.infrastructures.bdd.vehicules.entities.VehicleEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(name = "contrat")
+@Table(name = "contract")
 @Getter @Setter @NoArgsConstructor
 public class ContractEntity {
     @Id @GeneratedValue(strategy = GenerationType.UUID)
@@ -19,7 +19,7 @@ public class ContractEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private ClientEntity client;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private VehiculeEntity vehicule;
+    private VehicleEntity vehicle;
     @Column(nullable = false)
     private LocalDate dateStart;
     @Column(nullable = false)

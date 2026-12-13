@@ -21,20 +21,22 @@ public class ClientsBddService {
         return mapper.toModel(repository.save(mapper.toEntity(client)));
     }
 
-    public Optional<Client> find(UUID id) {
+    public Optional<Client> findById(UUID id) {
         return repository.findById(id).map(mapper::toModel);
     }
 
-    public List<Client> lister() {
+    public List<Client> findAll() {
         return repository.findAll().stream().map(mapper::toModel).toList();
     }
 
-    public boolean exist(String name, String firstName, LocalDate dateOfBirth) {
-        return repository.existsByNameIgnoreCaseAndFirstNameIgnoreCaseAndDateOfBirth(
-                name, firstName, dateOfBirth);
+    public boolean exists(String lastName, String firstName, LocalDate birthDate) {
+        return repository.existsByLastNameIgnoreCaseAndFirstNameIgnoreCaseAndBirthDate(
+                lastName, firstName, birthDate);
     }
 
-    public boolean permitExists(String licenceNumber) {
-        return repository.existsByLicenseNumber(licenceNumber);
+    public boolean licenseExists(String licenseNumber) {
+        return repository.existsByLicenseNumber(licenseNumber);
     }
+
+    public void delete(UUID id) { repository.deleteById(id); }
 }

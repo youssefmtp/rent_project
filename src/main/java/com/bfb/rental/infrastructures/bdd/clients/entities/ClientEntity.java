@@ -9,19 +9,19 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "clients", uniqueConstraints =
-        @UniqueConstraint(columnNames = {"name", "first_name", "date_of_birth"}))
+        @UniqueConstraint(columnNames = {"last_name", "first_name", "birth_date"}))
 @Getter @Setter @NoArgsConstructor
 public class ClientEntity {
     @Id @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    @Column(nullable = false)
-    private String name;
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
     @Column(name = "first_name", nullable = false)
     private String firstName;
-    @Column(name = "date_of_birth", nullable = false)
-    private LocalDate dateOfBirth;
+    @Column(name = "birth_date", nullable = false)
+    private LocalDate birthDate;
     @Column(nullable = false, unique = true)
     private String licenseNumber;
     @Column(nullable = false)
-    private String adresse;
+    private String adress;
 }

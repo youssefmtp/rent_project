@@ -2,17 +2,17 @@ package com.bfb.rental.infrastructures.bdd.contrats.mapper;
 
 import com.bfb.rental.business.contrats.model.Contract;
 import com.bfb.rental.infrastructures.bdd.clients.entities.ClientEntity;
-import com.bfb.rental.infrastructures.bdd.contrats.entities.ContratEntity;
-import com.bfb.rental.infrastructures.bdd.vehicules.entities.VehiculeEntity;
+import com.bfb.rental.infrastructures.bdd.contrats.entities.ContractEntity;
+import com.bfb.rental.infrastructures.bdd.vehicules.entities.VehicleEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ContratEntityMapper {
-    public ContratEntity versEntity(Contract c, ClientEntity client, VehiculeEntity vehicule) {
-        ContratEntity e = new ContratEntity();
+public class ContractEntityMapper {
+    public ContractEntity toEntity(Contract c, ClientEntity client, VehicleEntity vehicle) {
+        ContractEntity e = new ContractEntity();
         e.setId(c.getId());
         e.setClient(client);
-        e.setVehicule(vehicule);
+        e.setVehicle(vehicle);
         e.setDateStart(c.getDateStart());
         e.setDateEnd(c.getDateEnd());
         e.setDateEffectiveReturn(c.getDateEffectiveReturn());
@@ -20,11 +20,11 @@ public class ContratEntityMapper {
         return e;
     }
 
-    public Contract toModel(ContratEntity e) {
+    public Contract toModel(ContractEntity e) {
         return Contract.builder()
                 .id(e.getId())
                 .clientId(e.getClient().getId())
-                .vehicleId(e.getVehicule().getId())
+                .vehicleId(e.getVehicle().getId())
                 .dateStart(e.getDateStart())
                 .dateEnd(e.getDateEnd())
                 .dateEffectiveReturn(e.getDateEffectiveReturn())

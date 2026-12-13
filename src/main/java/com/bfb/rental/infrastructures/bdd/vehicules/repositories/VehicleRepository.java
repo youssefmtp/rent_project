@@ -10,10 +10,14 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface VehicleRepository extends JpaRepository<VehicleEntity, UUID> {
-    boolean existsByRegistrationIgnoreCase(String immatriculation);
+    boolean existsByRegistrationNumberIgnoreCase(String immatriculation);
 
     // Verrou : empêche deux réservations simultanées du même véhicule
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select v from VehicleEntity v where v.id = :id")
-    Optional<VehicleEntity> lock(@Param("id") UUID id);
+    Optional<VehicleEntity> lockById(@Param("id") UUID id);
+
+
+
+
 }

@@ -9,9 +9,9 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(name = "vehicules")
+@Table(name = "vehicles")
 @Getter @Setter @NoArgsConstructor
-public class VehiculeEntity {
+public class VehicleEntity {
     @Id @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(nullable = false)
@@ -23,7 +23,7 @@ public class VehiculeEntity {
     @Column(nullable = false)
     private String color;
     @Column(nullable = false, unique = true)
-    private String registration;
+    private String registrationNumber;
     @Column(nullable = false)
     private LocalDate dateAcquisition;
     @Enumerated(EnumType.STRING)

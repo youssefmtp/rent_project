@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public interface ClientRepository extends JpaRepository<ClientEntity, UUID> {
-    boolean existsByNameIgnoreCaseAndFirstNameIgnoreCaseAndDateOfBirth(
+    boolean existsByLastNameIgnoreCaseAndFirstNameIgnoreCaseAndBirthDate(
             String name, String firstName, LocalDate dateOfBirth);
 
     boolean existsByLicenseNumber(String licenseNumber);

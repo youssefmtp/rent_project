@@ -9,22 +9,22 @@ public class ClientEntityMapper {
     public ClientEntity toEntity(Client c) {
         ClientEntity e = new ClientEntity();
         e.setId(c.getId());
-        e.setName(c.getName());
+        e.setLastName(c.getLastName());
         e.setFirstName(c.getFirstName());
-        e.setDateOfBirth(c.getDateOfBirth());
+        e.setBirthDate(c.getBirthDate());
         e.setLicenseNumber(c.getLicenseNumber());
-        e.setAdresse(c.getAdresse());
+        e.setAdress(c.getAdress());
         return e;
     }
 
     public Client toModel(ClientEntity e) {
         return Client.builder()
                 .id(e.getId())
-                .name(e.getName())
+                .lastName(e.getLastName())
                 .firstName(e.getFirstName())
-                .dateOfBirth(e.getDateOfBirth())
+                .birthDate(e.getBirthDate())
                 .licenseNumber(e.getLicenseNumber())
-                .adresse(e.getAdresse())
+                .adress(e.getAdress())
                 .build();
     }
 }
