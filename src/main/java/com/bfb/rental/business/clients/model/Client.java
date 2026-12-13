@@ -9,10 +9,10 @@ import java.util.UUID;
 @Builder(toBuilder = true)
 public class Client {
     UUID id;
-    String name;
+    String lastName;
     String firstName;
-    LocalDate dateOfBirth;
+    LocalDate birthDate;
     String licenseNumber;
-    String adresse;
+    String adress;
 }
 

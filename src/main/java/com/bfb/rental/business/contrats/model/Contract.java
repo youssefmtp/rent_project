@@ -7,12 +7,12 @@ import java.util.UUID;
 
 @Value
 @Builder(toBuilder = true)
-public class Contrat {
+public class Contract {
     UUID id;
     UUID clientId;
-    UUID vehiculeId;
+    UUID vehicleId;
     LocalDate dateStart;
     LocalDate dateEnd;
     LocalDate dateEffectiveReturn;
-    ContratStatus status;
+    ContractStatus status;
 }

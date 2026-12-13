@@ -7,13 +7,13 @@ import java.util.UUID;
 
 @Value
 @Builder(toBuilder = true)
-public class Vehicule {
+public class Vehicle {
     UUID id;
     String brand;
     String model;
     String motorization;
     String color;
-    String registration;
+    String registrationNumber;
     LocalDate dateAcquisition;
     VehicleStatus status;
 }
