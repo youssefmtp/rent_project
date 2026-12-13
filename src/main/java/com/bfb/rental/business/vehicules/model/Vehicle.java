@@ -15,5 +15,5 @@ public class Vehicule {
     String color;
     String registration;
     LocalDate dateAcquisition;
-    VehiculeStatus status;
+    VehicleStatus status;
 }

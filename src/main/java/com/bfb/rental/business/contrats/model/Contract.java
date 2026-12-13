@@ -14,5 +14,5 @@ public class Contrat {
     LocalDate dateStart;
     LocalDate dateEnd;
     LocalDate dateEffectiveReturn;
-    ContractStatus status;
+    ContratStatus status;
 }

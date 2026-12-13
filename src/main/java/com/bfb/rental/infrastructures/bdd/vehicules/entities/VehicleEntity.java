@@ -1,0 +1,32 @@
+package com.bfb.rental.infrastructures.bdd.vehicules.entities;
+
+import com.bfb.rental.business.vehicules.model.VehicleStatus;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import java.time.LocalDate;
+import java.util.UUID;
+
+@Entity
+@Table(name = "vehicules")
+@Getter @Setter @NoArgsConstructor
+public class VehiculeEntity {
+    @Id @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+    @Column(nullable = false)
+    private String brand;
+    @Column(nullable = false)
+    private String model;
+    @Column(nullable = false)
+    private String motorization;
+    @Column(nullable = false)
+    private String color;
+    @Column(nullable = false, unique = true)
+    private String registration;
+    @Column(nullable = false)
+    private LocalDate dateAcquisition;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private VehicleStatus status;
+}
