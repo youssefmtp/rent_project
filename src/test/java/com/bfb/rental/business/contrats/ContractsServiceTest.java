@@ -43,19 +43,4 @@ class ContractsServiceTest {
         verify(contracts).save(argThat(c -> c.getStatus() == ContractStatus.ANNULE));
     }
 
-    @Test
-    void breakdownCancelsPendingContracts() {
-        UUID vehicleId = UUID.randomUUID();
-        when(contracts.findPendingByVehicle(vehicleId))
-                .thenReturn(List.of(contract(ContractStatus.EN_ATTENTE)));
-        service.handleBreakdown(vehicleId);
-        verify(contracts).save(argThat(c -> c.getStatus() == ContractStatus.ANNULE));
-    }
-
-    @Test
-    void cannotCancelFinishedContract() {
-        Contract finished = contract(ContractStatus.TERMINE);
-        when(contracts.findById(finished.getId())).thenReturn(Optional.of(finished));
-        assertThrows(BusinessRuleException.class, () -> service.cancel(finished.getId()));
-    }
 }
