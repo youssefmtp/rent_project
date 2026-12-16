@@ -5,6 +5,7 @@ import com.bfb.rental.business.common.exceptions.BusinessRuleException;
 import com.bfb.rental.business.common.exceptions.ResourceNotFoundException;
 import com.bfb.rental.business.contrats.model.Contract;
 import com.bfb.rental.business.contrats.model.ContractStatus;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import com.bfb.rental.business.vehicules.model.VehicleStatus;
 import com.bfb.rental.infrastructures.bdd.clients.ClientsBddService;
@@ -40,7 +41,7 @@ class ContractsServiceCreateTest {
 
     private void vehicleIs(VehicleStatus status) {
         when(vehicles.findByIdWithLock(vehicleId)).thenReturn(Optional.of(
-                Vehicle.builder().id(vehicleId).status(status).build()));
+                Car.builder().id(vehicleId).status(status).build()));
     }
 
     @Test

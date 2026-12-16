@@ -40,7 +40,8 @@ class RentalFlowTest {
                  "licenseNumber":"AB123","address":"1 rue de Lille"}""");
         String vehicleId = create("/v1/vehicles", """
                 {"brand":"Renault","model":"Clio","engine":"Essence","color":"Bleu",
-                 "registrationNumber":"AA-123-BB","acquisitionDate":"2025-01-10"}""");
+                 "registrationNumber":"AA-123-BB","acquisitionDate":"2025-01-10",
+                 "type":"CAR","doorCount":5}""");
         LocalDate start = LocalDate.now().plusDays(1);
         String contract = """
                 {"clientId":"%s","vehicleId":"%s","startDate":"%s","endDate":"%s"}"""

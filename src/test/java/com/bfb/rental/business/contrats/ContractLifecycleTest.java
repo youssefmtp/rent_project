@@ -2,6 +2,7 @@ package com.bfb.rental.business.contrats;
 
 import com.bfb.rental.business.contrats.model.Contract;
 import com.bfb.rental.business.contrats.model.ContractStatus;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import com.bfb.rental.business.vehicules.model.VehicleStatus;
 import com.bfb.rental.infrastructures.bdd.clients.ClientsBddService;
@@ -28,7 +29,7 @@ class ContractLifecycleTest {
                 .status(status).build();
         when(contracts.findById(contract.getId())).thenReturn(Optional.of(contract));
         when(vehicles.findByIdWithLock(contract.getVehicleId())).thenReturn(Optional.of(
-                Vehicle.builder().id(contract.getVehicleId()).status(vehicleStatus).build()));
+                Car.builder().id(contract.getVehicleId()).status(vehicleStatus).build()));
         return contract;
     }
 

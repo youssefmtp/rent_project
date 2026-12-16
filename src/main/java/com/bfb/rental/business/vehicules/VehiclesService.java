@@ -27,18 +27,17 @@ public class VehiclesService {
         if (vehicles.registrationExists(registration)) {
             throw new BusinessRuleException("Cette immatriculation existe déjà");
         }
-        return vehicles.save(vehicle.toBuilder()
-                .id(null)
-                .registrationNumber(registration)
-                .status(VehicleStatus.DISPONIBLE)
-                .build());
+        return vehicles.save(vehicle
+                .withId(null)
+                .withRegistrationNumber(registration)
+                .withStatus(VehicleStatus.DISPONIBLE));
     }
 
     @Transactional
     public Vehicle declareBreakdown(UUID id) {
         Vehicle vehicle = vehicles.findByIdWithLock(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
-        Vehicle saved = vehicles.save(vehicle.toBuilder().status(VehicleStatus.EN_PANNE).build());
+        Vehicle saved = vehicles.save(vehicle.withStatus(VehicleStatus.EN_PANNE));
         publisher.publishBreakdown(id);
         return saved;
     }
@@ -53,13 +52,16 @@ public class VehiclesService {
     @Transactional
     public Vehicle update(UUID id, Vehicle vehicle) {
         Vehicle current = findById(id);
+        if (current.getType() != vehicle.getType()) {
+            throw new BusinessRuleException("Le type d'un véhicule ne peut pas être modifié");
+        }
         String registration = vehicle.getRegistrationNumber().strip().toUpperCase(Locale.ROOT);
         if (!registration.equals(current.getRegistrationNumber())
                 && vehicles.registrationExists(registration)) {
             throw new BusinessRuleException("Cette immatriculation existe déjà");
         }
-        return vehicles.save(vehicle.toBuilder()
-                .id(id).registrationNumber(registration).status(current.getStatus()).build());
+        return vehicles.save(vehicle
+                .withId(id).withRegistrationNumber(registration).withStatus(current.getStatus()));
     }
 
     @Transactional
@@ -70,7 +72,7 @@ public class VehiclesService {
         }
         VehicleStatus status = contracts.hasLateContractForVehicle(id)
                 ? VehicleStatus.EN_LOCATION : VehicleStatus.DISPONIBLE;
-        return vehicles.save(vehicle.toBuilder().status(status).build());
+        return vehicles.save(vehicle.withStatus(status));
     }
 
     @Transactional

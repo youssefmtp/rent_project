@@ -7,6 +7,7 @@ import com.bfb.rental.business.contrats.ContractsService;
 import com.bfb.rental.business.contrats.model.Contract;
 import com.bfb.rental.business.common.exceptions.BusinessRuleException;
 import com.bfb.rental.business.vehicules.VehiclesService;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +29,9 @@ class OverlapTest {
     void checksOverlapAgainstTheDatabase() {
         Client client = clients.create(Client.builder().lastName("Martin").firstName("Paul")
                 .birthDate(LocalDate.of(1985, 3, 2)).licenseNumber("XY987").adress("Lille").build());
-        Vehicle vehicle = vehicles.create(Vehicle.builder().brand("Peugeot").model("208")
+        Vehicle vehicle = vehicles.create(Car.builder().brand("Peugeot").model("208")
                 .motorization("Essence").color("Gris").registrationNumber("CC-456-DD")
-                .dateAcquisition(LocalDate.of(2025, 1, 1)).build());
+                .dateAcquisition(LocalDate.of(2025, 1, 1)).doorCount(5).build());
         LocalDate start = LocalDate.now().plusDays(1);
         Contract first = Contract.builder().clientId(client.getId()).vehicleId(vehicle.getId())
                 .dateStart(start).dateEnd(start.plusDays(3)).build();

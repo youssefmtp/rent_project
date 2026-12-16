@@ -10,8 +10,10 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "vehicles")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "vehicle_type", discriminatorType = DiscriminatorType.STRING)
 @Getter @Setter @NoArgsConstructor
-public class VehicleEntity {
+public abstract class VehicleEntity {
     @Id @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(nullable = false)

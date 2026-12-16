@@ -2,6 +2,7 @@ package com.bfb.rental.business.contrats;
 
 import com.bfb.rental.business.contrats.model.Contract;
 import com.bfb.rental.business.contrats.validators.*;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import com.bfb.rental.business.vehicules.model.VehicleStatus;
 import com.bfb.rental.infrastructures.bdd.contrats.ContractsBddService;
@@ -27,7 +28,7 @@ class ContractValidatorsTest {
         VehiclesBddService vehicles = mock(VehiclesBddService.class);
         Contract contract = contract(today, today);
         when(vehicles.findById(contract.getVehicleId())).thenReturn(Optional.of(
-                Vehicle.builder().status(VehicleStatus.EN_PANNE).build()));
+                Car.builder().status(VehicleStatus.EN_PANNE).build()));
         assertFalse(new BrokenVehicleValidator(vehicles).validate(contract).errors().isEmpty());
     }
 

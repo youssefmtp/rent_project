@@ -1,6 +1,7 @@
 package com.bfb.rental.business.vehicules;
 
 import com.bfb.rental.business.common.exceptions.BusinessRuleException;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import com.bfb.rental.infrastructures.bdd.contrats.ContractsBddService;
 import com.bfb.rental.infrastructures.bdd.vehicules.VehiclesBddService;
@@ -18,7 +19,7 @@ class VehiclesServiceTest {
     @Test
     void refusesExistingRegistration() {
         when(vehicles.registrationExists("AA-123-BB")).thenReturn(true);
-        Vehicle vehicle = Vehicle.builder().registrationNumber(" aa-123-bb ").build();
+        Vehicle vehicle = Car.builder().registrationNumber(" aa-123-bb ").build();
 
         assertThrows(BusinessRuleException.class, () -> service.create(vehicle));
         verify(vehicles, never()).save(any());

@@ -45,7 +45,7 @@ public class ContractsService {
             throw new BusinessRuleException("Le contrat ne peut pas démarrer");
         }
         Contract started = change(contract, ContractStatus.EN_COURS);
-        vehicles.save(vehicle.toBuilder().status(VehicleStatus.EN_LOCATION).build());
+        vehicles.save(vehicle.withStatus(VehicleStatus.EN_LOCATION));
         return started;
     }
 
@@ -55,7 +55,7 @@ public class ContractsService {
         Contract finished = change(contract.toBuilder()
                 .dateEffectiveReturn(LocalDate.now(clock)).build(), ContractStatus.TERMINE);
         if (vehicle.getStatus() == VehicleStatus.EN_LOCATION) {
-            vehicles.save(vehicle.toBuilder().status(VehicleStatus.DISPONIBLE).build());
+            vehicles.save(vehicle.withStatus(VehicleStatus.DISPONIBLE));
         }
         return finished;
     }

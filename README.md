@@ -1,6 +1,6 @@
 # BFB Rental : gestion de locations automobiles
 
-API REST de gestion des clients, des véhicules et des contrats de location.
+API REST de gestion des clients, des véhicules (voitures et motos) et des contrats de location.
 
 ## Technologies
 
@@ -38,6 +38,26 @@ Ce choix est standard et lisible, adapté à un seul point d'entrée et une seul
 
 `PATCH` reçoit le nouveau statut, par exemple `{"status":"EN_COURS"}`.
 
+### Véhicules : voitures et motos
+
+Un véhicule est une voiture (`CAR`) ou une moto (`MOTORCYCLE`). Le champ `type` est obligatoire à la création, ainsi que le champ propre à son type :
+
+| Type | Champ obligatoire | Autre champ |
+|---|---|---|
+| `CAR` | `doorCount` (nombre de portes, > 0) | `displacementCc` absent |
+| `MOTORCYCLE` | `displacementCc` (cylindrée en cm3, > 0) | `doorCount` absent |
+
+```json
+{"type":"MOTORCYCLE","brand":"Yamaha","model":"MT-07","engine":"Essence","color":"Noir",
+ "registrationNumber":"MM-001-TT","acquisitionDate":"2025-03-01","displacementCc":689}
+```
+
+Un `type` absent ou inconnu renvoie `400`. Un champ propre au type manquant renvoie `409`. Le type d'un véhicule ne peut pas être modifié.
+
+### Hiérarchie des véhicules
+
+`Vehicle` est une classe abstraite scellée dont héritent `Car` et `Motorcycle`. En base, les deux types partagent une seule table `vehicles` (héritage JPA `SINGLE_TABLE`, colonne discriminante `vehicle_type`). Les colonnes `door_count` et `displacement_cc` sont vides pour l'autre type.
+
 Codes d'erreur : `400` (donnée invalide), `404` (ressource absente), `409` (règle métier non respectée).
 
 ## Règles métier
@@ -58,6 +78,7 @@ Règles proposées par l'équipe, à valider avec le métier :
 - La date de début n'est pas passée et la date de fin ne la précède pas.
 - Un client en retard ne peut pas créer de contrat.
 - Une panne pendant une location termine le contrat.
+- Le type d'un véhicule (voiture ou moto) ne peut pas être modifié.
 - Un client ou un véhicule lié à des contrats ne peut pas être supprimé.
 - Seul un contrat annulé peut être supprimé.
 
@@ -75,21 +96,17 @@ Les retards sont traités chaque jour à 00 h 05.
 
 | Pattern | Utilisation | Intérêt |
 |---|---|---|
-| Chaîne de validateurs (inspirée de Chain of Responsibility) | règles des clients et des contrats | une règle par classe |
-| Observer | panne d'un véhicule | le service véhicules ne pilote pas les contrats |
-| Machine à états (inspirée de State) | `ContractStatus` | transitions centralisées |
-| Repository | accès aux données | abstraction de la persistance |
-| Mapper et DTO | échanges entre couches | les entités ne sortent pas dans l'API |
-| Builder (Lombok) | objets métier | construction lisible |
-| Singleton | beans Spring | géré par le framework |
+| Factory Method | création d'une voiture ou d'une moto (`VehicleFactory`, `CarFactory`, `MotorcycleFactory`, `VehicleFactoryRegistry`) | le code appelant ne connaît pas les classes concrètes ; un nouveau type = une classe et une factory |
+| Observer | panne d'un véhicule (événement Spring `VehicleBrokenDown`) | le service véhicules ne pilote pas les contrats |
+| Builder (généré par Lombok) | objets métier, `toBuilder()` pour les copies modifiées | construction lisible, objets modifiés sans setters |
 
 ## Principes SOLID
 
 - **Single Responsibility :** une classe de validation par règle.
-- **Open/Closed :** ajouter un validateur ne modifie pas la chaîne.
-- **Liskov Substitution :** les validateurs sont interchangeables.
+- **Open/Closed :** ajouter un validateur ne modifie pas le service de validation. Ajouter un type de véhicule revient à créer une classe et sa factory, sans modifier le registre.
+- **Liskov Substitution :** les validateurs sont interchangeables, et une voiture ou une moto peut être utilisée partout où un `Vehicle` est attendu (location, panne, réparation).
 - **Interface Segregation :** interfaces de validation à responsabilité unique.
-- **Dependency Inversion :** les chaînes de validation dépendent d'interfaces. Les services dépendent encore de classes concrètes pour l'accès aux données.
+- **Dependency Inversion :** les listes de validateurs dépendent d'interfaces. Les services dépendent encore de classes concrètes pour l'accès aux données.
 
 ## Limites et évolutions
 
