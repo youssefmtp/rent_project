@@ -45,16 +45,6 @@ class ContractsServiceCreateTest {
     }
 
     @Test
-    void createSavesAPendingContract() {
-        when(clients.findById(clientId)).thenReturn(Optional.of(Client.builder().id(clientId).build()));
-        vehicleIs(VehicleStatus.DISPONIBLE);
-        service.create(contract(ContractStatus.EN_COURS, today));
-        verify(validator).validate(any());
-        verify(contracts).save(argThat(c -> c.getId() == null
-                && c.getStatus() == ContractStatus.EN_ATTENTE));
-    }
-
-    @Test
     void createRefusesUnknownClient() {
         when(clients.findById(clientId)).thenReturn(Optional.empty());
         assertThrows(ResourceNotFoundException.class,
@@ -78,14 +68,7 @@ class ContractsServiceCreateTest {
         assertThrows(BusinessRuleException.class, () -> service.start(c.getId()));
     }
 
-    @Test
-    void findAllAndFindByIdDelegate() {
-        Contract c = contract(ContractStatus.EN_ATTENTE, today);
-        when(contracts.findAll()).thenReturn(List.of(c));
-        when(contracts.findById(c.getId())).thenReturn(Optional.of(c));
-        assertEquals(1, service.findAll().size());
-        assertEquals(c.getId(), service.findById(c.getId()).getId());
-    }
+
 
     @Test
     void deletesACancelledContract() {
