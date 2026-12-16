@@ -2,6 +2,7 @@ package com.bfb.rental.business.vehicules;
 
 import com.bfb.rental.business.common.exceptions.BusinessRuleException;
 import com.bfb.rental.business.common.exceptions.ResourceNotFoundException;
+import com.bfb.rental.business.vehicules.model.Car;
 import com.bfb.rental.business.vehicules.model.Vehicle;
 import com.bfb.rental.business.vehicules.model.VehicleStatus;
 import com.bfb.rental.infrastructures.bdd.contrats.ContractsBddService;
@@ -24,7 +25,7 @@ class VehiclesServiceCreateTest {
     private final UUID id = UUID.randomUUID();
 
     private void given(VehicleStatus status) {
-        Vehicle v = Vehicle.builder().id(id).registrationNumber("AA-123-BB").status(status).build();
+        Vehicle v = Car.builder().id(id).registrationNumber("AA-123-BB").status(status).build();
         when(vehicles.findById(id)).thenReturn(Optional.of(v));
         when(vehicles.findByIdWithLock(id)).thenReturn(Optional.of(v));
     }
@@ -32,7 +33,7 @@ class VehiclesServiceCreateTest {
     @Test
     void createNormalizesRegistrationAndMakesItAvailable() {
         when(vehicles.registrationExists("AA-123-BB")).thenReturn(false);
-        service.create(Vehicle.builder().registrationNumber(" aa-123-bb ").build());
+        service.create(Car.builder().registrationNumber(" aa-123-bb ").build());
         verify(vehicles).save(argThat(v -> v.getId() == null
                 && v.getRegistrationNumber().equals("AA-123-BB")
                 && v.getStatus() == VehicleStatus.DISPONIBLE));
