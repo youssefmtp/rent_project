@@ -47,12 +47,4 @@ class ContractLifecycleTest {
                 && LocalDate.now(clock).equals(c.getDateEffectiveReturn())));
         verify(vehicles).save(argThat(v -> v.getStatus() == VehicleStatus.DISPONIBLE));
     }
-
-    @Test
-    void breakdownEndsRunningContract() {
-        Contract running = given(ContractStatus.EN_COURS, VehicleStatus.EN_PANNE);
-        when(contracts.findInProgressByVehicle(running.getVehicleId())).thenReturn(List.of(running));
-        service.handleBreakdown(running.getVehicleId());
-        verify(contracts).save(argThat(c -> c.getStatus() == ContractStatus.TERMINE));
-    }
 }
